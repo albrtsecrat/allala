@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hlack - albrt</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👁️</text></svg>">
+    <style>
+        :root {
+            --primary: #00ff41;
+            --secondary: #ff003c;
+            --dark: #0a0a0a;
+            --darker: #050505;
+            --text: #e0e0e0;
+            --glow: 0 0 10px var(--primary);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--darker);
+            border-bottom: 1px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glitch-container {
+            position: relative;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .glitch {
+            font-size: 3rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: var(--glow);
+            color: var(--primary);
+        }
+        
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            right: 2px;
+            text-shadow: -2px 0 var(--secondary);
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        
+        .glitch::after {
+            right: -2px;
+            text-shadow: -2px 0 var(--primary);
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-anim {
+            0% { clip: rect(42px, 9999px, 44px, 0); }
+            5% { clip: rect(12px, 9999px, 59px, 0); }
+            10% { clip: rect(48px, 9999px, 29px, 0); }
+            15% { clip: rect(42px, 9999px, 73px, 0); }
+            20% { clip: rect(63px, 9999px, 27px, 0); }
+            25% { clip: rect(34px, 9999px, 55px, 0); }
+            30% { clip: rect(86px, 9999px, 73px, 0); }
+            35% { clip: rect(20px, 9999px, 20px, 0); }
+            40% { clip: rect(26px, 9999px, 60px, 0); }
+            45% { clip: rect(25px, 9999px, 66px, 0); }
+            50% { clip: rect(57px, 9999px, 98px, 0); }
+            55% { clip: rect(5px, 9999px, 46px, 0); }
+            60% { clip: rect(82px, 9999px, 31px, 0); }
+            65% { clip: rect(54px, 9999px, 27px, 0); }
+            70% { clip: rect(28px, 9999px, 99px, 0); }
+            75% { clip: rect(45px, 9999px, 69px, 0); }
+            80% { clip: rect(23px, 9999px, 85px, 0); }
+            85% { clip: rect(54px, 9999px, 84px, 0); }
+            90% { clip: rect(45px, 9999px, 47px, 0); }
+            95% { clip: rect(37px, 9999px, 20px, 0); }
+            100% { clip: rect(4px, 9999px, 91px, 0); }
+        }
+        
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 100px, 0); }
+            5% { clip: rect(52px, 9999px, 74px, 0); }
+            10% { clip: rect(79px, 9999px, 85px, 0); }
+            15% { clip: rect(75px, 9999px, 5px, 0); }
+            20% { clip: rect(67px, 9999px, 61px, 0); }
+            25% { clip: rect(14px, 9999px, 79px, 0); }
+            30% { clip: rect(1px, 9999px, 66px, 0); }
+            35% { clip: rect(86px, 9999px, 30px, 0); }
+            40% { clip: rect(23px, 9999px, 98px, 0); }
+            45% { clip: rect(85px, 9999px, 72px, 0); }
+            50% { clip: rect(71px, 9999px, 75px, 0); }
+            55% { clip: rect(2px, 9999px, 48px, 0); }
+            60% { clip: rect(30px, 9999px, 16px, 0); }
+            65% { clip: rect(59px, 9999px, 50px, 0); }
+            70% { clip: rect(41px, 9999px, 62px, 0); }
+            75% { clip: rect(2px, 9999px, 82px, 0); }
+            80% { clip: rect(47px, 9999px, 73px, 0); }
+            85% { clip: rect(3px, 9999px, 27px, 0); }
+            90% { clip: rect(26px, 9999px, 55px, 0); }
+            95% { clip: rect(42px, 9999px, 97px, 0); }
+            100% { clip: rect(38px, 9999px, 49px, 0); }
+        }
+        
+        /* Visitor Counter */
+        .visitor-counter {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--primary);
+            border-radius: 5px;
+            padding: 10px 15px;
+            z-index: 1000;
+            box-shadow: var(--glow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .counter-label {
+            font-size: 0.8rem;
+            color: var(--text);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .counter-label img {
+            width: 16px;
+            height: 16px;
+            filter: invert(55%) sepia(98%) saturate(3975%) hue-rotate(88deg) brightness(119%) contrast(119%);
+        }
+        
+        .counter-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-shadow: var(--glow);
+        }
+        
+        /* Rating Section */
+        .rating-section {
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--primary);
+            border-radius: 5px;
+            box-shadow: var(--glow);
+        }
+        
+        .rating-form {
+            margin-bottom: 30px;
+        }
+        
+        .rating-title {
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .rating-stars {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+            direction: ltr;
+        }
+        
+        .star {
+            font-size: 24px;
+            color: #444;
+            cursor: pointer;
+            transition: color 0.2s;
+            margin: 0 3px;
+        }
+        
+        .star.active {
+            color: gold;
+            text-shadow: 0 0 5px gold;
+        }
+        
+        .rating-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--primary);
+            border-radius: 3px;
+            padding: 10px;
+            color: var(--text);
+            margin-bottom: 10px;
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .rating-input:focus {
+            outline: none;
+            box-shadow: 0 0 5px var(--primary);
+        }
+        
+        .submit-rating {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 15px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .submit-rating:hover {
+            background-color: var(--primary);
+            color: var(--dark);
+        }
+        
+        .reviews-container {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        
+        .reviews-slider {
+            position: absolute;
+            width: 100%;
+            animation: slideReviews 30s linear infinite;
+        }
+        
+        .review-item {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 0 5px rgba(0, 255, 65, 0.2);
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .reviewer-name {
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .review-stars {
+            direction: ltr;
+        }
+        
+        .review-text {
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        @keyframes slideReviews {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-100%);
+            }
+        }
+        
+        /* Main Content */
+        main {
+            padding: 40px 0;
+        }
+        
+        section {
+            margin-bottom: 60px;
+        }
+        
+        h2 {
+            color: var(--primary);
+            border-bottom: 1px solid var(--primary);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* Profile Cards */
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .profile-card {
+            background: linear-gradient(145deg, #111, #0a0a0a);
+            border: 1px solid var(--primary);
+            border-radius: 5px;
+            padding: 20px;
+            box-shadow: var(--glow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px var(--primary);
+        }
+        
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s ease;
+        }
+        
+        .profile-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            margin-left: 15px;
+            background-color: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            object-fit: cover;
+        }
+        
+        .profile-info {
+            flex: 1;
+        }
+        
+        .profile-info h3 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .profile-info p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .status {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-left: 5px;
+        }
+        
+        .status.online {
+            background-color: var(--primary);
+            box-shadow: 0 0 5px var(--primary);
+        }
+        
+        .status.offline {
+            background-color: var(--secondary);
+        }
+        
+        .contact-btn {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 15px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+        
+        .contact-btn:hover {
+            background-color: var(--primary);
+            color: var(--dark);
+        }
+        
+        /* Achievements */
+        .achievements-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .achievement {
+            background-color: rgba(0, 255, 65, 0.05);
+            border-right: 3px solid var(--primary);
+            padding: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .achievement:hover {
+            background-color: rgba(0, 255, 65, 0.1);
+            transform: translateX(-5px);
+        }
+        
+        .achievement h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        /* Terminal */
+        .terminal {
+            background-color: var(--darker);
+            border: 1px solid var(--primary);
+            border-radius: 5px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            position: relative;
+            box-shadow: var(--glow);
+        }
+        
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-left: 8px;
+        }
+        
+        .terminal-dot.red {
+            background-color: var(--secondary);
+        }
+        
+        .terminal-dot.yellow {
+            background-color: #ffcc00;
+        }
+        
+        .terminal-dot.green {
+            background-color: var(--primary);
+        }
+        
+        .terminal-content {
+            line-height: 1.5;
+        }
+        
+        .terminal-line {
+            margin-bottom: 5px;
+        }
+        
+        .terminal-prompt {
+            color: var(--primary);
+        }
+        
+        .terminal-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 15px;
+            background-color: var(--primary);
+            margin-right: 5px;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--darker);
+            border-top: 1px solid var(--primary);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: auto;
+        }
+        
+        /* Matrix Background */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .glitch {
+                font-size: 2rem;
+            }
+            
+            .profiles-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .visitor-counter {
+                top: 10px;
+                left: 10px;
+                padding: 8px 12px;
+            }
+            
+            .counter-number {
+                font-size: 1.2rem;
+            }
+            
+            .reviews-container {
+                height: 150px;
+            }
+        }
+        
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--darker);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loading-text {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .loading-bar {
+            width: 200px;
+            height: 3px;
+            background-color: rgba(0, 255, 65, 0.3);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .loading-progress {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        /* Nickname Screen */
+        .nickname-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--darker);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9998;
+            transition: opacity 0.5s ease;
+        }
+        
+        .nickname-container {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--primary);
+            border-radius: 5px;
+            padding: 30px;
+            box-shadow: var(--glow);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        .nickname-title {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        
+        .nickname-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--primary);
+            border-radius: 3px;
+            padding: 12px;
+            color: var(--text);
+            margin-bottom: 20px;
+            font-size: 1rem;
+            text-align: center;
+        }
+        
+        .nickname-input:focus {
+            outline: none;
+            box-shadow: 0 0 5px var(--primary);
+        }
+        
+        .enter-btn {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 25px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+        
+        .enter-btn:hover {
+            background-color: var(--primary);
+            color: var(--dark);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* Sound Controls */
+        .sound-controls {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        
+        .sound-btn {
+            background: rgba(0, 255, 65, 0.2);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .sound-btn:hover {
+            background: rgba(0, 255, 65, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- Visitor Counter -->
+    <div class="visitor-counter">
+        <div class="counter-label">
+            <img src="https://cdn-icons-png.flaticon.com/128/12886/12886494.png" alt="Views">
+            Profile Views
+        </div>
+        <div class="counter-number" id="visitorCount">743</div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-text">جاري ادخالك الى الخادم الخاص TOr..</div>
+        <div class="loading-bar">
+            <div class="loading-progress" id="loadingProgress"></div>
+        </div>
+    </div>
+
+    <!-- Nickname Screen -->
+    <div class="nickname-screen hidden" id="nicknameScreen">
+        <div class="nickname-container">
+            <h2 class="nickname-title"> Nickname </h2>
+            <input type="text" class="nickname-input" id="nicknameInput" placeholder="اكتب اسمك هنا..." maxlength="20">
+            <button class="enter-btn" id="enterBtn">الدخول إلى الموقع</button>
+        </div>
+    </div>
+
+    <!-- Sound Controls -->
+    <div class="sound-controls">
+        <button class="sound-btn" id="soundToggle">🔊 تشغيل الصوت</button>
+    </div>
+
+    <div class="matrix-bg" id="matrix"></div>
+    
+    <header>
+        <div class="container">
+            <div class="glitch-container">
+                <h1 class="glitch" data-text="Hlack">Hlack</h1>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section id="about">
+            <h2>اهلا بك في اكثر مكان سرية بالعالم</h2>
+            <div class="terminal">
+                <div class="terminal-header">
+                    <div class="terminal-dot red"></div>
+                    <div class="terminal-dot yellow"></div>
+                    <div class="terminal-dot green"></div>
+                </div>
+                <div class="terminal-content">
+                    <div class="terminal-line"><span class="terminal-prompt">root@hlack:~$</span> whoami</div>
+                    <div class="terminal-line">you are under watch</div>
+                    <div class="terminal-line">نشعر بوجودنا لكن لا نُرى أبدًا.</div>
+                    <div class="terminal-line">يمتد مدانا إلى ما بعد العالم الرقمي.</div>
+                    <div class="terminal-line"><span class="terminal-prompt">root@hlack:~$</span> <span class="terminal-cursor"></span></div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="members">
+            <h2>Group Members</h2>
+            <div class="profiles-grid" id="profiles-container">
+                <!-- Profile cards will be generated here -->
+            </div>
+        </section>
+        
+        <section id="achievements">
+            <h2> Achievements - الإنجازات </h2>
+            <div class="achievements-list" id="achievements-container">
+                <!-- Achievements will be added here -->
+            </div>
+        </section>
+        
+        <!-- Rating Section -->
+        <section class="rating-section">
+            <h2 class="rating-title">قيم موقعنا</h2>
+            <div class="rating-form">
+                <div class="rating-stars" id="ratingStars">
+                    <span class="star" data-rating="1">★</span>
+                    <span class="star" data-rating="2">★</span>
+                    <span class="star" data-rating="3">★</span>
+                    <span class="star" data-rating="4">★</span>
+                    <span class="star" data-rating="5">★</span>
+                </div>
+                <textarea class="rating-input" id="ratingInput" placeholder="اكتب تعليقك هنا..."></textarea>
+                <button class="submit-rating" id="submitRating">إرسال التقييم</button>
+            </div>
+            
+            <div class="reviews-container">
+                <div class="reviews-slider" id="reviewsSlider">
+                    <!-- Reviews will be added here dynamically -->
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>الدخول إلى هذا الموقع يترك أثرًا رقميًا. تابع بحذر.</p>
+            <p>Grouphlack &copy; <span id="year"></span> | نحن في كل مكان</p>
+        </div>
+    </footer>
+
+    <!-- Audio Element -->
+    <audio id="hackerSound" loop>
+        <source src="https://assets.mixkit.co/active_storage/sfx/257/257-preview.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+        // Visitor counter functionality
+        let visitorCount = 743; // Starting count
+        
+        // Try to get the current count from localStorage
+        const storedCount = localStorage.getItem('visitorCount');
+        if (storedCount) {
+            visitorCount = parseInt(storedCount);
+        } else {
+            // First visit, increment the count
+            visitorCount++;
+            localStorage.setItem('visitorCount', visitorCount.toString());
+        }
+        
+        // Update the counter display
+        document.getElementById('visitorCount').textContent = visitorCount;
+        
+        // User nickname
+        let userNickname = '';
+        
+        // Loading screen simulation
+        const loadingScreen = document.getElementById('loadingScreen');
+        const loadingProgress = document.getElementById('loadingProgress');
+        const nicknameScreen = document.getElementById('nicknameScreen');
+        const nicknameInput = document.getElementById('nicknameInput');
+        const enterBtn = document.getElementById('enterBtn');
+        
+        // Simulate loading progress
+        let progress = 0;
+        const loadingInterval = setInterval(() => {
+            progress += Math.random() * 15;
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(loadingInterval);
+                
+                // Hide loading screen and show nickname screen
+                setTimeout(() => {
+                    loadingScreen.style.opacity = '0';
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                        nicknameScreen.classList.remove('hidden');
+                        nicknameInput.focus();
+                    }, 500);
+                }, 300);
+            }
+            loadingProgress.style.width = `${progress}%`;
+        }, 200);
+        
+        // Enter button click
+        enterBtn.addEventListener('click', () => {
+            const nickname = nicknameInput.value.trim();
+            if (!nickname) {
+                alert('يرجى إدخال اسم مستعار');
+                return;
+            }
+            
+            userNickname = nickname;
+            
+            // Hide nickname screen and show main content
+            nicknameScreen.style.opacity = '0';
+            setTimeout(() => {
+                nicknameScreen.style.display = 'none';
+                // Start sound after entering
+                playHackerSound();
+            }, 500);
+        });
+        
+        // Allow pressing Enter to submit nickname
+        nicknameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                enterBtn.click();
+            }
+        });
+
+        // Rating system functionality
+        let currentRating = 0;
+        const stars = document.querySelectorAll('.star');
+        const ratingInput = document.getElementById('ratingInput');
+        const submitRating = document.getElementById('submitRating');
+        const reviewsSlider = document.getElementById('reviewsSlider');
+        
+        // Initialize stars
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                const rating = parseInt(star.getAttribute('data-rating'));
+                setRating(rating);
+            });
+            
+            star.addEventListener('mouseover', () => {
+                const rating = parseInt(star.getAttribute('data-rating'));
+                highlightStars(rating);
+            });
+        });
+        
+        document.getElementById('ratingStars').addEventListener('mouseleave', () => {
+            highlightStars(currentRating);
+        });
+        
+        function setRating(rating) {
+            currentRating = rating;
+            highlightStars(rating);
+        }
+        
+        function highlightStars(rating) {
+            stars.forEach(star => {
+                const starRating = parseInt(star.getAttribute('data-rating'));
+                if (starRating <= rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+        
+        // Submit rating
+        submitRating.addEventListener('click', () => {
+            if (!userNickname) {
+                alert('يرجى إدخال اسم مستعار أولاً');
+                return;
+            }
+            
+            if (currentRating === 0) {
+                alert('يرجى اختيار تقييم من 1 إلى 5 نجوم');
+                return;
+            }
+            
+            const comment = ratingInput.value.trim();
+            if (!comment) {
+                alert('يرجى كتابة تعليق');
+                return;
+            }
+            
+            // Create new review
+            const review = {
+                name: userNickname,
+                rating: currentRating,
+                comment: comment,
+                date: new Date().toLocaleDateString('ar-SA')
+            };
+            
+            // Save to localStorage
+            saveReview(review);
+            
+            // Add to display
+            addReviewToSlider(review);
+            
+            // Reset form
+            currentRating = 0;
+            highlightStars(0);
+            ratingInput.value = '';
+            
+            alert('شكرًا لتقييمك!');
+        });
+        
+        function saveReview(review) {
+            let reviews = JSON.parse(localStorage.getItem('siteReviews')) || [];
+            reviews.push(review);
+            localStorage.setItem('siteReviews', JSON.stringify(reviews));
+        }
+        
+        function loadReviews() {
+            const reviews = JSON.parse(localStorage.getItem('siteReviews')) || [];
+            
+            // Only show real reviews (no default ones)
+            if (reviews.length > 0) {
+                reviews.forEach(review => {
+                    addReviewToSlider(review);
+                });
+                
+                // Duplicate reviews for seamless animation if there are enough
+                if (reviews.length >= 2) {
+                    const reviewItems = reviewsSlider.innerHTML;
+                    reviewsSlider.innerHTML += reviewItems;
+                }
+            } else {
+                // Show message if no reviews
+                const noReviewsMsg = document.createElement('div');
+                noReviewsMsg.className = 'review-item';
+                noReviewsMsg.innerHTML = `
+                    <div class="review-text" style="text-align: center; opacity: 0.7;">
+                        لا توجد تقييمات بعد. كن أول من يقيم الموقع!
+                    </div>
+                `;
+                reviewsSlider.appendChild(noReviewsMsg);
+            }
+        }
+        
+        function addReviewToSlider(review) {
+            const reviewItem = document.createElement('div');
+            reviewItem.className = 'review-item';
+            
+            let starsHTML = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= review.rating) {
+                    starsHTML += '<span class="star active">★</span>';
+                } else {
+                    starsHTML += '<span class="star">★</span>';
+                }
+            }
+            
+            reviewItem.innerHTML = `
+                <div class="review-header">
+                    <span class="reviewer-name">${review.name}</span>
+                    <div class="review-stars">${starsHTML}</div>
+                </div>
+                <div class="review-text">${review.comment}</div>
+            `;
+            
+            reviewsSlider.appendChild(reviewItem);
+        }
+        
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+        
+        // Load reviews when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            loadReviews();
+        });
+        
+        // Matrix background effect
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        const matrixBg = document.getElementById('matrix');
+        matrixBg.appendChild(canvas);
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const chars = "01ابتثجحخدذرزسشصضطظعغفقكلمنهوي";
+        const charArray = chars.split("");
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+        
+        for(let i = 0; i < columns; i++) {
+            drops[i] = Math.random() * canvas.height;
+        }
+        
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.04)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = "#00ff41";
+            ctx.font = `${fontSize}px 'Courier New', monospace`;
+            
+            for(let i = 0; i < drops.length; i++) {
+                const text = charArray[Math.floor(Math.random() * charArray.length)];
+                ctx.fillText(text, i * fontSize, drops[i]);
+                
+                if(drops[i] > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                
+                drops[i] += fontSize;
+            }
+        }
+        
+        setInterval(drawMatrix, 35);
+        
+        // Sound functionality
+        const hackerSound = document.getElementById('hackerSound');
+        const soundToggle = document.getElementById('soundToggle');
+        let isSoundPlaying = false;
+        
+        function playHackerSound() {
+            if (!isSoundPlaying) {
+                hackerSound.volume = 0.3;
+                hackerSound.play().catch(e => {
+                    console.log('الصوت يحتاج تفاعل المستخدم أولاً');
+                });
+                isSoundPlaying = true;
+                soundToggle.textContent = '🔇 إيقاف الصوت';
+            }
+        }
+        
+        function stopHackerSound() {
+            hackerSound.pause();
+            hackerSound.currentTime = 0;
+            isSoundPlaying = false;
+            soundToggle.textContent = '🔊 تشغيل الصوت';
+        }
+        
+        soundToggle.addEventListener('click', () => {
+            if (isSoundPlaying) {
+                stopHackerSound();
+            } else {
+                playHackerSound();
+            }
+        });
+        
+        // Profile data with YouTube links
+        const profiles = [
+            {
+                name: "hlack",
+                title: "Hacker",
+                handle: "@mq2",
+                status: "Online",
+                contactText: "President",
+                avatarUrl: "https://yt3.googleusercontent.com/ytc/AIdro_m8miTl2_ta16B0JlPIx3DF_kwjE1uH6Ob3sSvpu_yRe-Sl=s900-c-k-c0x00ffffff-no-rj",
+                youtubeUrl: "https://www.youtube.com/channel/UCJaZDDNl69Y_XhUa4y8936g",
+                showUserInfo: true,
+                enableTilt: true,
+                enableMobileTilt: false
+            },
+            {
+                name: "albrt",
+                title: "hacker",
+                handle: "@r.u7",
+                status: "Online",
+                contactText: "CoPresident",
+                avatarUrl: "https://i.pinimg.com/originals/7e/9b/d7/7e9bd7ad340c8b30cdd5b129bbd408f7.jpg",
+                youtubeUrl: "https://www.youtube.com/@albrtHOST",
+                showUserInfo: true,
+                enableTilt: true,
+                enableMobileTilt: false
+            },
+            {
+                name: "dabalyu",
+                title: "Cryptographer",
+                handle: "@e2qi",
+                status: "Offline",
+                contactText: "Member",
+                avatarUrl: "https://distribution.faceit-cdn.net/images/b8836932-bbad-4874-a278-6bc5213b03e2.jpg",
+                youtubeUrl: "https://www.youtube.com/channel/UCFKxls3itqtgPRcwzmy6emA",
+                showUserInfo: true,
+                enableTilt: true,
+                enableMobileTilt: false
+            },
+            {
+                name: "a3nfk",
+                title: "Hacker",
+                handle: "@r9be",
+                status: "Offline",
+                contactText: "Member",
+                avatarUrl: "https://i1.sndcdn.com/artworks-lxtYFoLFeRakx6BN-Tb2Vzw-t1080x1080.jpg",
+                showUserInfo: true,
+                enableTilt: true,
+                enableMobileTilt: false
+            }
+        ];
+        
+        // Achievements data
+        const achievements = [
+            {
+                title: "001",
+                description: "521 Server has been hacked"
+            },
+            {
+                title: "002",
+                description: "34 Devices has been hacked"
+            },
+            {
+                title: "003",
+                description: "12 tool has coding by us"
+            },
+            {
+                title: "004",
+                description: "dos - ddos 4 Servers"
+            },
+            {
+                title: "005",
+                description: "We pulled 9 discord.gg/()"
+            },
+            {
+                title: "006",
+                description: "19 ownership pulled"
+            }
+        ];
+        
+        // Generate profile cards
+        const profilesContainer = document.getElementById('profiles-container');
+        
+        profiles.forEach(profile => {
+            const profileCard = document.createElement('div');
+            profileCard.className = 'profile-card';
+            
+            const statusClass = profile.status === 'Online' ? 'online' : 'offline';
+            
+            profileCard.innerHTML = `
+                <div class="profile-header">
+                    <img class="avatar" src="${profile.avatarUrl}" alt="${profile.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                    <div class="avatar" style="display:none">${profile.name.charAt(0).toUpperCase()}</div>
+                    <div class="profile-info">
+                        <h3>${profile.name}</h3>
+                        <p>${profile.title}</p>
+                        <p><span class="status ${statusClass}"></span> ${profile.handle}</p>
+                    </div>
+                </div>
+                ${profile.showUserInfo ? `
+                <div class="profile-details">
+                    <p>جحفلة السيرفرات واختراق الشبكات واختراق الاجهزة</p>
+                    <p>الأدوات: 16t - xWorm</p>
+                    <p>آخر ظهور: ${profile.status === 'Online' ? 'الآن' : 'غير معروف'}</p>
+                </div>
+                ` : ''}
+                <button class="contact-btn">${profile.contactText}</button>
+            `;
+            
+            // Add click event to redirect to YouTube
+            profileCard.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('contact-btn')) {
+                    window.open(profile.youtubeUrl, '_blank');
+                }
+            });
+            
+            // Contact button click
+            const contactBtn = profileCard.querySelector('.contact-btn');
+            contactBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                console.log(`Contact clicked for ${profile.name}`);
+                // يمكنك إضافة وظيفة الاتصال هنا
+            });
+            
+            profilesContainer.appendChild(profileCard);
+        });
+        
+        // Generate achievements
+        const achievementsContainer = document.getElementById('achievements-container');
+        
+        achievements.forEach(achievement => {
+            const achievementElement = document.createElement('div');
+            achievementElement.className = 'achievement';
+            
+            achievementElement.innerHTML = `
+                <h4>${achievement.title}</h4>
+                <p>${achievement.description}</p>
+            `;
+            
+            achievementsContainer.appendChild(achievementElement);
+        });
+        
+        // Add tilt effect to profile cards
+        const profileCards = document.querySelectorAll('.profile-card');
+        
+        profileCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                if (window.innerWidth > 768) { // Only on desktop
+                    const cardRect = card.getBoundingClientRect();
+                    const cardCenterX = cardRect.right - cardRect.width / 2;
+                    const cardCenterY = cardRect.top + cardRect.height / 2;
+                    
+                    const angleX = (e.clientY - cardCenterY) / 20;
+                    const angleY = (cardCenterX - e.clientX) / 20;
+                    
+                    card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg) translateY(-5px)`;
+                }
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+            });
+        });
+        
+        // Handle window resize for matrix background
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add random glitch effect to header occasionally
+            setInterval(() => {
+                const glitch = document.querySelector('.glitch');
+                glitch.style.animation = 'none';
+                setTimeout(() => {
+                    glitch.style.animation = '';
+                }, 100);
+            }, 8000);
+            
+            // Terminal typing effect
+            const terminalLines = document.querySelectorAll('.terminal-line');
+            terminalLines.forEach((line, index) => {
+                const originalText = line.textContent;
+                line.textContent = '';
+                
+                setTimeout(() => {
+                    let i = 0;
+                    const typeWriter = () => {
+                        if (i < originalText.length) {
+                            line.textContent += originalText.charAt(i);
+                            i++;
+                            setTimeout(typeWriter, 30);
+                        }
+                    };
+                    typeWriter();
+                }, index * 1000);
+            });
+        });
+    </script>
+</body>
+</html>
